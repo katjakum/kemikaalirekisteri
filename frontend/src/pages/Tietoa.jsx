@@ -1,80 +1,51 @@
-import kemikaali from "/assets/kemikaali.svg";
+import PageHeader from "../components/PageHeader";
 
-function Tietoa() {
+export default function Tietoa() {
   return (
     <>
-      <h1>Tietoa sovelluksesta</h1>
+      <PageHeader otsikko="Tietoa sovelluksesta" />
 
-      <div className="ohje-sivu">
-        <h2>Sovelluksen tarkoitus</h2>
+      <div className="prose-grid">
+        <section className="card prose">
+          <h2>Sovelluksen tarkoitus</h2>
+          <p>
+            Kemikaalirekisteri helpottaa työpaikalla käytettävien kemikaalien hallintaa ja turvallista
+            käyttöä. Rekisteriin kootaan kemikaalien keskeiset tiedot, kuten ainesosat, käyttötarkoitus,
+            säilytys, CLP-luokitus, varoitusmerkit ja ensiapuohjeet.
+          </p>
+          <p>
+            Tavoitteena on, että kemikaalien kanssa työskentelevä löytää tarvittavat tiedot nopeasti,
+            esimerkiksi kun kemikaalia on joutunut silmiin.
+          </p>
 
-        <p>
-          Kemikaalirekisteri on sovellus, jonka tarkoituksena on
-          helpottaa työpaikalla käytettävien kemikaalien hallintaa
-          ja turvallista käyttöä.
-        </p>
+          <h2>Käyttö</h2>
+          <ul>
+            <li><strong>Etusivulla</strong> voit hakea kemikaalia ja avata sen ensiapuohjeet.</li>
+            <li><strong>Kemikaaliluettelossa</strong> näet kaikki kemikaalit ja voit lisätä, muokata ja poistaa niitä.</li>
+            <li><strong>Kemikaalin sivulla</strong> näet kaikki tiedot ja varoitusmerkit.</li>
+          </ul>
 
-        <p>
-          Rekisteriin kootaan keskeiset tiedot kemikaaleista,
-          kuten käyttötarkoitus, ainesosat, säilytys sekä
-          ensiapuohjeet.
-        </p>
+          <h2>Turvallisuus</h2>
+          <p>
+            Sovelluksen tiedot eivät korvaa kemikaalin toimittajan käyttöturvatiedotetta. Käyttäjien
+            vastuulla on noudattaa ohjeita ja käyttää tarvittavia suojavarusteita.
+          </p>
+        </section>
 
-        <p>
-          Sovelluksen avulla kemikaalien kanssa tekemisissä oleva
-          löytää nopeasti tarvittavat tiedot esimerkiksi
-          kemikaalin joutuessa silmiin.
-        </p>
-
-        <h2>Turvallisuus ja käyttö</h2>
-
-        <p>
-          Kemikaalien käsittelyyn liittyy aina riskejä, minkä vuoksi
-          oikeanlaisten toimintatapojen hallitseminen on tärkeää.
-        </p>
-
-        <p>
-          Tämä sovellus tarjoaa keskeiset turvallisuustiedot
-          käyttäjille helposti.
-        </p>
-
-        <p>
-          Käyttäjien vastuulla on noudattaa annettuja ohjeita ja
-          käyttää tarvittavia suojavarusteita kemikaaleja
-          käsiteltäessä.
-        </p>
-
-        <h2>Sovelluksen käyttö</h2>
-
-        <p>
-          Sovelluksen etusivulla voidaan tarkastella kemikaalin
-          ensiapuohjeita.
-        </p>
-
-        <p>
-          Kemikaaliluettelosta löytyvät kaikki rekisteriin
-          tallennetut kemikaalit.
-        </p>
-
-        <p>
-          Valitsemalla kemikaalin käyttäjä pääsee tarkastelemaan
-          sen yksityiskohtaisia tietoja ja ohjeita.
-        </p>
-
-        <h2>Sovelluksesta yleisesti</h2>
-
-        <p>
-          Sovellus on toteutettu projektityönä osana kurssia.
-        </p>
-
-        <img
-          src={kemikaali}
-          alt="kemikaali"
-          className="hero-image"
-        />
+        <aside className="card prose">
+          <h2>Tekninen toteutus</h2>
+          <dl className="tech-list">
+            <dt>Frontend</dt><dd>React, React Router, Vite</dd>
+            <dt>Backend</dt><dd>Python, FastAPI, Pydantic</dd>
+            <dt>Tietokanta</dt><dd>MySQL</dd>
+            <dt>Rajapinta</dt><dd>REST, dokumentaatio osoitteessa <code>/docs</code></dd>
+          </dl>
+          <p className="muted">
+            Sovellus on toteutettu alun perin Ohjelmistotuotanto II -kurssin projektityönä
+            kuusihenkisessä tiimissä.
+          </p>
+        </aside>
       </div>
     </>
   );
 }
-
-export default Tietoa;

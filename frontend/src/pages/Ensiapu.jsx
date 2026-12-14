@@ -1,57 +1,65 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import Icon from "../components/Icon";
+import PageHeader from "../components/PageHeader";
 
-function Ensiapu() {
+const VAIHEET = [
+  {
+    otsikko: "1. Varmista turvallisuus",
+    teksti: [
+      "Varmista ensin oma ja muiden turvallisuus. Poistu vaaralliselta alueelta ja varoita muita työntekijöitä.",
+      "Jos se on turvallista, sulje vuodon lähde tai eristä alue, jotta vaara ei leviä.",
+    ],
+  },
+  {
+    otsikko: "2. Anna ensiapua",
+    teksti: [
+      "Jos kemikaalia on joutunut iholle tai silmiin, huuhtele runsaalla vedellä vähintään 15 minuutin ajan. Käytä hätäsuihkua tai silmänhuuhtelupistettä, jos sellainen on saatavilla.",
+      "Tarkista kemikaalikohtaiset ensiapuohjeet rekisteristä tai käyttöturvatiedotteesta ja hakeudu tarvittaessa ensiapuun.",
+    ],
+  },
+  {
+    otsikko: "3. Ilmoita tapahtuneesta",
+    teksti: [
+      "Ilmoita kemiallisesta vaaratilanteesta välittömästi esimiehellesi ja työsuojeluvaltuutetulle.",
+    ],
+  },
+  {
+    otsikko: "4. Dokumentoi",
+    teksti: [
+      "Kirjaa tapahtuman ajankohta, paikka, osalliset henkilöt ja kemikaali sekä tehdyt toimenpiteet ja mahdolliset terveysvaikutukset.",
+    ],
+  },
+  {
+    otsikko: "5. Jatkotoimenpiteet",
+    teksti: [
+      "Altistuneiden henkilöiden tulee saada asianmukaista hoitoa ja seurantaa. Konsultoi terveydenhuollon ammattilaisia tarvittaessa.",
+    ],
+  },
+];
+
+export default function Ensiapu() {
   return (
     <>
-    <h1>Toiminta ensiaputilanteessa</h1>
-    <div className="ohje-sivu">
-      <h2>Välitön toiminta vaaratilanteessa</h2>
-      <p>
-        Ensimmäinen askel kemiallisen vaaran sattuessa on varmistaa oma ja muiden
-        turvallisuus. Poistu välittömästi vaaralliselta alueelta ja varoita muita
-        työntekijöitä. Jos mahdollista, sulje kemikaalivuotojen lähde tai eristä
-        alue estääksesi vaaran leviämisen.
-      </p>
-      <p>
-        Jos kemikaali on päässyt iholle tai silmiin, huuhtele runsaalla vedellä
-        vähintään 15 minuutin ajan. Käytä hätäsuihkua tai silmänhuuhtelupistettä,
-        jos sellainen on saatavilla. Hakeudu välittömästi ensiapuun ja ilmoita
-        tapahtuneesta esimiehelle ja työsuojeluvaltuutetulle.
-      </p>
+      <PageHeader
+        otsikko="Toiminta ensiaputilanteessa"
+        kuvaus="Yleiset toimintaohjeet kemiallisessa vaaratilanteessa."
+      />
 
-      <h2>Ilmoittaminen ja dokumentointi</h2>
-      <p>
-        Ilmoita kemiallisesta vaaratilanteesta välittömästi esimiehellesi ja
-        työsuojeluvaltuutetulle. On tärkeää, että kaikki vaaratilanteet
-        dokumentoidaan asianmukaisesti.
-      </p>
-      <p>
-        Dokumentointiin tulisi sisällyttää tiedot tapahtuman ajankohdasta,
-        paikasta, osallisista henkilöistä ja kemikaalista sekä tehdyt toimenpiteet
-        ja mahdolliset terveysvaikutukset.
-      </p>
+      <div className="emergency-banner">
+        <Icon name="phone" size={28} />
+        <div>
+          <strong>Hätätilanteessa soita 112</strong>
+          <span>Myrkytystietokeskus (24/7): <a href="tel:0800147111">0800 147 111</a></span>
+        </div>
+      </div>
 
-      <h2>Ensiapu ja jatkotoimenpiteet</h2>
-      <p>
-        Ensiapu on olennainen osa kemiallisen vaaran hallintaa. Työpaikalla tulisi
-        olla selkeät ohjeet ensiavun antamisesta kemiallisten vaaratilanteiden
-        varalta.
-      </p>
-      <p>
-        Jatkotoimenpiteisiin kuuluu terveydenhuollon ammattilaisten konsultointi
-        ja mahdollinen sairaalahoito. On tärkeää, että altistuneet henkilöt saavat
-        asianmukaista hoitoa ja seurantaa.
-      </p>
-
-      <Link to="/">
-        <button className="takaisin-btn">
-          ← Takaisin etusivulle
-        </button>
-      </Link>
-    </div>
+      <div className="steps">
+        {VAIHEET.map((v) => (
+          <section key={v.otsikko} className="card step">
+            <h2>{v.otsikko}</h2>
+            {v.teksti.map((t) => <p key={t}>{t}</p>)}
+          </section>
+        ))}
+      </div>
     </>
   );
 }
-
-export default Ensiapu;

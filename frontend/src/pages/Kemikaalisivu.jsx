@@ -1,76 +1,112 @@
-import React, { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { api } from "../api";
+import ConfirmDialog from "../components/ConfirmDialog";
+import Icon from "../components/Icon";
+import PageHeader from "../components/PageHeader";
+import Pictograms from "../components/Pictograms";
+import { useToast } from "../components/toastContext";
 
-const merkkikuvat = {
-  GHS01: "/varoituskuvakkeet/rajahtava.jpg",
-  GHS02: "/varoituskuvakkeet/syttyva.jpg",
-  GHS03: "/varoituskuvakkeet/hapettava.jpg",
-  GHS04: "/varoituskuvakkeet/painekaasu.jpg",
-  GHS05: "/varoituskuvakkeet/syovyttava.jpg",
-  GHS06: "/varoituskuvakkeet/myrkyllinen.jpg",
-  GHS07: "/varoituskuvakkeet/haitallinen.jpg",
-  GHS08: "/varoituskuvakkeet/vakavaterveysvaara.jpg",
-  GHS09: "/varoituskuvakkeet/ymparisto.jpg",
+const TIEDOT = [
+  ["ainesosa", "Ainesosa"],
+  ["kayttotarkoitus", "Käyttötarkoitus"],
+  ["clp_luokitus", "CLP-luokitus"],
+  ["sailytys", "Säilytys"],
+  ["ufi", "UFI-koodi"],
+  ["kayttoturvatiedote", "Käyttöturvatiedote"],
+  ["ktt_versio", "KTT:n versiopäivä"],
+];
+
+const muotoile = (avain, arvo) => {
+  if (!arvo) return <span className="muted">–</span>;
+  if (avain === "ktt_versio") return new Date(arvo).toLocaleDateString("fi-FI");
+  return arvo;
 };
 
-function Kemikaalisivu() {
+export default function Kemikaalisivu() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const toast = useToast();
   const [kemikaali, setKemikaali] = useState(null);
-  const [merkit, setMerkit] = useState([]);
+  const [virhe, setVirhe] = useState("");
+  const [vahvistaPoisto, setVahvistaPoisto] = useState(false);
 
   useEffect(() => {
-    fetch(`http://127.0.0.1:8000/kemikaali/${id}`)
-      .then((response) => response.json())
-      .then((data) => {
-        setKemikaali(data);
-      });
-
-    fetch(`http://127.0.0.1:8000/kemikaali/${id}/merkit`)
-      .then((response) => response.json())
-      .then((data) => {
-        const merkitLista = Array.isArray(data) ? data : data ? [data] : [];
-        setMerkit(merkitLista);
-      });
+    api.haeKemikaali(id).then(setKemikaali).catch((err) => setVirhe(err.message));
   }, [id]);
 
-  if (!kemikaali) {
-    return <h1>Kemikaalia ei löytynyt</h1>;
+  const poista = async () => {
+    setVahvistaPoisto(false);
+    try {
+      await api.poistaKemikaali(id);
+      toast("Kemikaali poistettu.");
+      navigate("/kemikaalit");
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  };
+
+  const takaisin = (
+    <Link to="/kemikaalit" className="back-link"><Icon name="arrowLeft" size={16} /> Kemikaaliluettelo</Link>
+  );
+
+  if (virhe) {
+    return (
+      <>
+        <PageHeader otsikko="Kemikaalia ei löytynyt" ylateksti={takaisin} />
+        <div className="alert alert-error">{virhe}</div>
+      </>
+    );
   }
+  if (!kemikaali) return <p className="muted">Ladataan…</p>;
 
   return (
     <>
-      <h1>{kemikaali.tuotenimi}</h1>
+      <PageHeader otsikko={kemikaali.tuotenimi} kuvaus={kemikaali.ainesosa} ylateksti={takaisin}>
+        <Link to={`/kemikaali/${id}/muokkaa`} className="btn btn-secondary"><Icon name="edit" /> Muokkaa</Link>
+        <button className="btn btn-danger-outline" onClick={() => setVahvistaPoisto(true)}><Icon name="trash" /> Poista</button>
+      </PageHeader>
 
-      <div className="ohje-sivu">
-        <div className="ensiapu-box">
-          <h2>Ensiapuohjeet</h2>
-          <p>{kemikaali.ensiaputoimeet}</p>
+      <div className="detail-layout">
+        <div className="detail-main">
+          <section className="first-aid">
+            <h2><Icon name="firstAid" size={20} /> Ensiapuohjeet</h2>
+            <p>{kemikaali.ensiaputoimeet || "Ensiapuohjeita ei ole kirjattu. Katso käyttöturvatiedote."}</p>
+            <p className="first-aid-emergency">
+              Hätätilanteessa soita <a href="tel:112">112</a>. Myrkytystietokeskus: <a href="tel:0800147111">0800 147 111</a>
+            </p>
+          </section>
+
+          <section className="card">
+            <h2 className="card-title">Kemikaalin tiedot</h2>
+            <dl className="details">
+              {TIEDOT.map(([avain, otsikko]) => (
+                <div key={avain} className="details-row">
+                  <dt>{otsikko}</dt>
+                  <dd>{muotoile(avain, kemikaali[avain])}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
 
-        {merkit.length > 0 && (
-          <div className="varoitus-iso">
-            {merkit.map((m, index) => {
-              const kuva = merkkikuvat[m.symboli_koodi];
-
-              return kuva ? (
-                <img
-                  key={index}
-                  src={kuva}
-                  alt={m.selite}
-                  title={m.selite}
-                  className="varoituskuva-iso"
-                />
-              ) : null;
-            })}
-          </div>
-        )}
-
-        <Link to="/">
-          <button className="takaisin-btn">← Takaisin etusivulle</button>
-        </Link>
+        <aside className="card detail-side">
+          <h2 className="card-title">Varoitusmerkit</h2>
+          {kemikaali.merkit.length ? (
+            <Pictograms merkit={kemikaali.merkit} koko="lg" />
+          ) : (
+            <p className="muted">Ei varoitusmerkkejä.</p>
+          )}
+        </aside>
       </div>
+
+      <ConfirmDialog
+        avoinna={vahvistaPoisto}
+        otsikko="Poistetaanko kemikaali?"
+        teksti={`”${kemikaali.tuotenimi}” ja sen varoitusmerkkitiedot poistetaan pysyvästi.`}
+        onVahvista={poista}
+        onPeruuta={() => setVahvistaPoisto(false)}
+      />
     </>
   );
 }
-
-export default Kemikaalisivu;
