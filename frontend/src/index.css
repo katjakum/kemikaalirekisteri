@@ -1,0 +1,32 @@
+:root {
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f4dbe9;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+}
+
+button:not(.custom-btn):not(.takaisin-btn):not(.lisaa-poista-btn):not(.card-buttons) {
+  border-radius: 8px;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #FFE6EE;
+  cursor: pointer;
+}
+
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
