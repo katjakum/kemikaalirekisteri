@@ -2,6 +2,8 @@
 
 Web-sovellus kemikaalien tietojen, varoitusmerkkien ja ensiapuohjeiden hallintaan.
 
+![Demo](docs/demo.gif)
+
 Projekti tehtiin alun perin Ohjelmistotuotanto II -kurssilla kuuden hengen tiimissä, jossa tein backendin ja tietokannan. Tätä versiota olen jatkanut kurssin jälkeen.
 
 ## Tekniikat
